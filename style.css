@@ -1,0 +1,522 @@
+/* ==========================================
+   PALET WARNA (TERANG & GELAP)
+   ========================================== */
+:root {
+  --bg-body: #f3f4f6;
+  --bg-card: #ffffff;
+  --bg-input: #f9fafb;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --border-input: #d1d5db;
+  --chip-bg: #eff6ff;
+  --chip-text: #1d4ed8;
+  --chip-border: #bfdbfe;
+  --insight-bg: #fffbeb;
+  --insight-border: #fde68a;
+  --insight-text: #92400e;
+}
+
+body.dark-mode {
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --bg-input: #0f172a;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --border-input: #475569;
+  --chip-bg: #1e3a8a;
+  --chip-text: #93c5fd;
+  --chip-border: #1d4ed8;
+  --insight-bg: #451a03;
+  --insight-border: #78350f;
+  --insight-text: #fcd34d;
+}
+
+/* ==========================================
+   RESET & DASAR
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  padding-bottom: 80px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* HEADER */
+.app-header {
+  background-color: var(--bg-card);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* KONTEN & KARTU */
+.app-content {
+  padding: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* FORM INPUT */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  margin-top: 12px;
+}
+
+label:first-child {
+  margin-top: 0;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--border-input);
+  border-radius: 10px;
+  font-size: 16px;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* Biar ikon kalender di input date ikut kelihatan di mode gelap */
+body.dark-mode input[type="date"] {
+  color-scheme: dark;
+}
+
+input[type="number"] {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* TOMBOL CEPAT (QUICK CHIPS) */
+.quick-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.chip {
+  background-color: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid var(--chip-border);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip-reset {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+body.dark-mode .chip-reset {
+  background-color: #450a0a;
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+/* TOMBOL UTAMA */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  background-color: #2563eb;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+}
+.btn-success {
+  background-color: #16a34a;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-input);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* RIWAYAT TRANSAKSI */
+.list-section h3 {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 16px 0 8px 4px;
+}
+
+.transaksi-list {
+  list-style: none;
+}
+
+.transaksi-item {
+  background: var(--bg-card);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.item-info strong {
+  display: block;
+  font-size: 15px;
+}
+
+.item-info small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-hapus {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+body.dark-mode .btn-hapus {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+/* TAB REKAP */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filter-btn {
+  padding: 8px 4px;
+  border: 1px solid var(--border-input);
+  background: var(--bg-card);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.custom-date {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.custom-date .btn-primary {
+  margin-top: 0;
+  padding: 12px 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.text-green {
+  color: #22c55e;
+}
+.text-red {
+  color: #ef4444;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed var(--border-input);
+  margin: 12px 0;
+}
+
+.status-box {
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--bg-input);
+}
+
+.status-box.surplus {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+body.dark-mode .status-box.surplus {
+  background-color: #052e16;
+  color: #4ade80;
+}
+
+.status-box.defisit {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+body.dark-mode .status-box.defisit {
+  background-color: #450a0a;
+  color: #f87171;
+}
+
+.status-box span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status-box h2 {
+  font-size: 24px;
+  margin-top: 4px;
+}
+
+/* KARTU INSIGHT RATA-RATA */
+.insight-card {
+  background-color: var(--insight-bg);
+  border: 1px solid var(--insight-border);
+}
+
+.insight-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.insight-note {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--insight-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--insight-text);
+}
+
+/* AUTO KATEGORI */
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.kategori-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kategori-item:last-child {
+  border-bottom: none;
+}
+
+.kategori-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.progress-bg {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #3b82f6;
+  border-radius: 99px;
+}
+
+/* RINCIAN KATEGORI (ACCORDION + BOLD) */
+.kategori-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.kategori-header:active {
+  opacity: 0.7;
+}
+
+.panah-indikator {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.rincian-list {
+  list-style: none;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background-color: var(--bg-input);
+  border-radius: 8px;
+  border-left: 3px solid #3b82f6;
+}
+
+.rincian-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border-color);
+  color: var(--text-main);
+}
+
+.rincian-item:last-child {
+  border-bottom: none;
+}
+
+.rincian-tgl {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: bold;
+  margin-left: 6px;
+}
+
+.small-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 4px 0 8px 0;
+}
+
+.row-btn {
+  display: flex;
+  gap: 8px;
+}
+
+/* NAVIGASI BAWAH */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  z-index: 20;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 33.3%;
+}
+
+.nav-item.active {
+  color: #3b82f6;
+  font-weight: 700;
+}
+
+.nav-icon {
+  font-size: 18px;
+  margin-bottom: 2px;
+}

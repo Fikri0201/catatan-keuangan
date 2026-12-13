@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Catatan Keuangan Harian</title>
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER ATAS -->
+    <header class="app-header">
+      <h1 id="header-title">Catat Pengeluaran</h1>
+      <div class="header-actions">
+        <button id="btn-theme" class="btn-outline" title="Ganti Tema">
+          🌙
+        </button>
+        <button id="btn-export" class="btn-outline" title="Download Data CSV">
+          Export Excel
+        </button>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="app-content">
+      <!-- TAB 1: PENGELUARAN (Default langsung kebuka) -->
+      <section id="tab-pengeluaran" class="tab-panel active">
+        <form id="form-pengeluaran" class="card">
+          <label for="keluar-nominal">Nominal Keluar (Rp)</label>
+          <input
+            type="number"
+            id="keluar-nominal"
+            placeholder="0"
+            inputmode="numeric"
+            required
+            autofocus
+          />
+
+          <!-- Tombol Nominal Cepat -->
+          <div class="quick-chips">
+            <button type="button" class="chip" data-add="2000">+2rb</button>
+            <button type="button" class="chip" data-add="5000">+5rb</button>
+            <button type="button" class="chip" data-add="10000">+10rb</button>
+            <button type="button" class="chip" data-add="20000">+20rb</button>
+            <button type="button" class="chip chip-reset" data-reset="true">
+              Reset
+            </button>
+          </div>
+
+          <label for="keluar-ket">Keterangan</label>
+          <input
+            type="text"
+            id="keluar-ket"
+            placeholder="Contoh: parkir, es teh, pertalite..."
+            required
+          />
+
+          <label for="keluar-tgl">Tanggal</label>
+          <input type="date" id="keluar-tgl" required />
+
+          <button type="submit" class="btn-primary btn-danger">
+            Simpan Pengeluaran
+          </button>
+        </form>
+
+        <!-- Daftar 5 Pengeluaran Terakhir Hari Ini -->
+        <div class="list-section">
+          <h3>Riwayat Terakhir</h3>
+          <ul id="list-terakhir" class="transaksi-list"></ul>
+        </div>
+      </section>
+
+      <!-- TAB 2: PEMASUKAN -->
+      <section id="tab-pemasukan" class="tab-panel">
+        <form id="form-pemasukan" class="card">
+          <label for="masuk-nominal">Nominal Masuk (Rp)</label>
+          <input
+            type="number"
+            id="masuk-nominal"
+            placeholder="0"
+            inputmode="numeric"
+            required
+          />
+
+          <label for="masuk-ket">Sumber Pemasukan</label>
+          <input
+            type="text"
+            id="masuk-ket"
+            placeholder="Contoh: Gaji, uang saku, jualan..."
+            required
+          />
+
+          <label for="masuk-tgl">Tanggal</label>
+          <input type="date" id="masuk-tgl" required />
+
+          <button type="submit" class="btn-primary btn-success">
+            Simpan Pemasukan
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 3: REKAP & ANALISIS -->
+      <section id="tab-rekap" class="tab-panel">
+        <!-- 1. Filter Rentang Waktu -->
+        <div class="filter-bar">
+          <button class="filter-btn" data-range="today">Hari Ini</button>
+          <button class="filter-btn" data-range="7days">7 Hari</button>
+          <button class="filter-btn active" data-range="month">
+            Bulan Ini
+          </button>
+          <button class="filter-btn" data-range="custom">Custom</button>
+        </div>
+
+        <!-- Input Tanggal Custom (Muncul kalau tombol Custom diklik) -->
+        <div id="custom-date-box" class="card custom-date hidden">
+          <div>
+            <label>Dari</label>
+            <input type="date" id="tgl-mulai" />
+          </div>
+          <div>
+            <label>Sampai</label>
+            <input type="date" id="tgl-akhir" />
+          </div>
+          <button id="btn-terapkan-tgl" class="btn-primary">Cek</button>
+        </div>
+
+        <!-- 2. Kartu Utama Surplus / Defisit -->
+        <div class="card summary-card">
+          <div class="summary-row">
+            <span>Pemasukan</span>
+            <strong id="rekap-masuk" class="text-green">Rp 0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Pengeluaran</span>
+            <strong id="rekap-keluar" class="text-red">Rp 0</strong>
+          </div>
+          <hr />
+          <div class="status-box" id="status-box">
+            <span id="status-label">STATUS</span>
+            <h2 id="rekap-selisih">Rp 0</h2>
+          </div>
+        </div>
+
+        <!-- 3. Kartu Peringatan / Rata-rata Harian -->
+        <div class="card insight-card" id="insight-card">
+          <div class="insight-item">
+            <span>Rata-rata keluar / hari:</span>
+            <strong id="rata-harian">Rp 0</strong>
+          </div>
+          <div class="insight-item">
+            <span>Batas aman harian:</span>
+            <strong id="batas-harian">Rp 0</strong>
+          </div>
+          <p id="insight-pesan" class="insight-note">
+            Belum ada data pemasukan di periode ini.
+          </p>
+        </div>
+
+        <!-- 4. Kartu Bocor di Mana? (Auto-Kategori) -->
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>Bocor di Mana?</h3>
+            <button id="btn-atur-keyword" class="btn-text">+ Kata Kunci</button>
+          </div>
+          <div id="kategori-list" class="kategori-container">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- Modal / Kotak Tambah Kata Kunci -->
+        <div id="box-keyword" class="card hidden">
+          <h4>Tambah Kata Kunci Otomatis</h4>
+          <p class="small-text">
+            Misal: kata "cilok" masuk ke "Konsumsi / Jajan"
+          </p>
+          <input
+            type="text"
+            id="new-keyword"
+            placeholder="Ketik kata kunci (huruf kecil)..."
+          />
+          <select id="select-kategori">
+            <option value="Konsumsi & Jajan">Konsumsi & Jajan</option>
+            <option value="Transport & Parkir">Transport & Parkir</option>
+            <option value="Belanja & Tagihan">Belanja & Tagihan</option>
+          </select>
+          <div class="row-btn">
+            <button type="button" id="btn-simpan-kw" class="btn-primary">
+              Simpan
+            </button>
+            <button type="button" id="btn-batal-kw" class="btn-outline">
+              Batal
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- NAVIGASI TAB BAWAH -->
+    <nav class="bottom-nav">
+      <button
+        class="nav-item active"
+        data-target="tab-pengeluaran"
+        data-title="Catat Pengeluaran"
+      >
+        <span class="nav-icon">➖</span>
+        <span>Keluar</span>
+      </button>
+      <button
+        class="nav-item"
+        data-target="tab-pemasukan"
+        data-title="Catat Pemasukan"
+      >
+        <span class="nav-icon">➕</span>
+        <span>Masuk</span>
+      </button>
+      <button
+        class="nav-item"
+        data-target="tab-rekap"
+        data-title="Rekap & Analisis"
+      >
+        <span class="nav-icon">📊</span>
+        <span>Rekap</span>
+      </button>
+    </nav>
+
+    <!-- Menghubungkan file JavaScript -->
+    <script src="app.js"></script>
+  </body>
+</html>
