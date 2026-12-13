@@ -9,6 +9,7 @@
     <title>Catatan Keuangan Harian</title>
     <!-- Menghubungkan file CSS -->
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json">
   </head>
   <body>
     <!-- HEADER ATAS -->
@@ -228,5 +229,6 @@
 
     <!-- Menghubungkan file JavaScript -->
     <script src="app.js"></script>
+    <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }</script>
   </body>
 </html>
